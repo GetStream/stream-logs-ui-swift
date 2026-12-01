@@ -145,6 +145,7 @@ pkg:gem/xcpretty
 pkg:gem/xcpretty-travis-formatter
 pkg:gem/xctest_list
 pkg:githubactions/actions/checkout
+pkg:githubactions/actions/create-github-app-token
 pkg:githubactions/actions/dependency-review-action
 pkg:githubactions/actions/upload-artifact
 pkg:githubactions/webfactory/ssh-agent

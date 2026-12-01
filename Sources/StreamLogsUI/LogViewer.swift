@@ -31,6 +31,7 @@ public enum LogViewer {
     /// Whether a floating button that opens the log viewer is shown above the app. Defaults to `false`.
     ///
     /// The button can be dragged to any side of the screen, and flung past an edge to tuck it away.
+    /// It starts tucked away at the leading edge, unless ``floatingButtonStartsMinimized`` is `false`.
     public static var showsFloatingButton = false {
         didSet {
             if #available(iOS 16.0, *) {
@@ -38,6 +39,15 @@ public enum LogViewer {
             }
         }
     }
+
+    /// Whether the floating button starts minimised on the leading edge of the screen. Defaults to `true`.
+    ///
+    /// The button is first shown tucked away at the leading edge, so it doesn't cover the app, and tapping it brings it out.
+    /// Set it to `false` to start with the button fully visible on the right edge instead.
+    ///
+    /// It only decides where the button starts, not where it is after it has been dragged. It is read when the button
+    /// is first shown, so set it before ``showsFloatingButton``.
+    public static var floatingButtonStartsMinimized = true
 
     /// Whether the log viewer is currently presented.
     public static var isPresented: Bool {

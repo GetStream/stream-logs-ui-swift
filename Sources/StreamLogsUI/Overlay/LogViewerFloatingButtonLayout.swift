@@ -21,6 +21,13 @@ struct LogViewerFloatingButtonLayout: Equatable {
     var verticalPosition: CGFloat = 0.85
     var isStashed = false
 
+    // The placement when the button is first shown. Minimised, it is tucked away at the leading edge of the screen,
+    // which is the left edge in a left-to-right layout. Otherwise it is fully visible on the right edge.
+    static func initial(startsMinimized: Bool, layoutDirection: UIUserInterfaceLayoutDirection) -> LogViewerFloatingButtonLayout {
+        guard startsMinimized else { return LogViewerFloatingButtonLayout() }
+        return LogViewerFloatingButtonLayout(side: layoutDirection == .rightToLeft ? .right : .left, isStashed: true)
+    }
+
     func center(in bounds: CGRect, safeAreaInsets: UIEdgeInsets) -> CGPoint {
         let area = Self.area(in: bounds, safeAreaInsets: safeAreaInsets)
         let radius = Self.size / 2

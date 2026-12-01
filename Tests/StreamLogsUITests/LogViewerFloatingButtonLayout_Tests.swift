@@ -41,6 +41,36 @@ final class LogViewerFloatingButtonLayout_Tests: XCTestCase {
         XCTAssertEqual(left.center(in: bounds, safeAreaInsets: safeAreaInsets).x, -4, accuracy: 0.001)
     }
 
+    // MARK: - Initial
+
+    func test_initial_startsMinimized_isStashedOnTheLeadingEdge() {
+        XCTAssertEqual(
+            LogViewerFloatingButtonLayout.initial(startsMinimized: true, layoutDirection: .leftToRight),
+            LogViewerFloatingButtonLayout(side: .left, isStashed: true)
+        )
+        XCTAssertEqual(
+            LogViewerFloatingButtonLayout.initial(startsMinimized: true, layoutDirection: .rightToLeft),
+            LogViewerFloatingButtonLayout(side: .right, isStashed: true)
+        )
+    }
+
+    func test_initial_doesNotStartMinimized_isVisibleOnTheRightEdge() {
+        XCTAssertEqual(
+            LogViewerFloatingButtonLayout.initial(startsMinimized: false, layoutDirection: .leftToRight),
+            LogViewerFloatingButtonLayout(side: .right, isStashed: false)
+        )
+        XCTAssertEqual(
+            LogViewerFloatingButtonLayout.initial(startsMinimized: false, layoutDirection: .rightToLeft),
+            LogViewerFloatingButtonLayout(side: .right, isStashed: false)
+        )
+    }
+
+    func test_initial_startsMinimized_leavesOnlyAStripVisibleAtTheLeftEdge() {
+        let layout = LogViewerFloatingButtonLayout.initial(startsMinimized: true, layoutDirection: .leftToRight)
+
+        XCTAssertEqual(layout.center(in: bounds, safeAreaInsets: safeAreaInsets).x, -4, accuracy: 0.001)
+    }
+
     // MARK: - Released
 
     func test_released_withoutVelocity_snapsToTheNearestSide() {

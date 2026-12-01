@@ -76,7 +76,10 @@ final class LogViewerOverlay {
         let window = LogViewerWindow(windowScene: scene)
         window.windowLevel = UIWindow.Level(rawValue: UIWindow.Level.normal.rawValue + 1)
         window.backgroundColor = .clear
-        let overlayViewController = LogViewerOverlayViewController()
+        let overlayViewController = LogViewerOverlayViewController(layout: .initial(
+            startsMinimized: LogViewer.floatingButtonStartsMinimized,
+            layoutDirection: UIApplication.shared.userInterfaceLayoutDirection
+        ))
         overlayViewController.onOpenViewer = { LogViewer.present() }
         window.rootViewController = overlayViewController
         window.isHidden = false
@@ -135,7 +138,7 @@ final class LogViewerOverlayViewController: UIViewController {
     var onOpenViewer: (() -> Void)?
 
     private let floatingButton = LogViewerFloatingButton()
-    private var layout = LogViewerFloatingButtonLayout()
+    private var layout: LogViewerFloatingButtonLayout
     private var isDragging = false
     private var dragStartCenter = CGPoint.zero
 
@@ -149,12 +152,24 @@ final class LogViewerOverlayViewController: UIViewController {
         appViewController?.supportedInterfaceOrientations ?? super.supportedInterfaceOrientations
     }
 
+    init(layout: LogViewerFloatingButtonLayout) {
+        self.layout = layout
+        super.init(nibName: nil, bundle: nil)
+    }
+
+    @available(*, unavailable)
+    required init?(coder: NSCoder) {
+        fatalError("init(coder:) has not been implemented")
+    }
+
     override func viewDidLoad() {
         super.viewDidLoad()
         view.backgroundColor = .clear
 
         let size = LogViewerFloatingButtonLayout.size
         floatingButton.bounds = CGRect(x: 0, y: 0, width: size, height: size)
+        floatingButton.side = layout.side
+        floatingButton.isStashed = layout.isStashed
         floatingButton.isHidden = true
         floatingButton.alpha = 0
         floatingButton.onActivate = { [weak self] in self?.onOpenViewer?() }

@@ -76,15 +76,18 @@ final class LogViewerOverlay {
         let window = LogViewerWindow(windowScene: scene)
         window.windowLevel = UIWindow.Level(rawValue: UIWindow.Level.normal.rawValue + 1)
         window.backgroundColor = .clear
-        let overlayViewController = LogViewerOverlayViewController(layout: .initial(
-            startsMinimized: LogViewer.floatingButtonStartsMinimized,
-            layoutDirection: UIApplication.shared.userInterfaceLayoutDirection
-        ))
+        let overlayViewController = LogViewerOverlayViewController(
+            layout: Self.initialFloatingButtonLayout(layoutDirection: UIApplication.shared.userInterfaceLayoutDirection)
+        )
         overlayViewController.onOpenViewer = { LogViewer.present() }
         window.rootViewController = overlayViewController
         window.isHidden = false
         self.window = window
         return window
+    }
+
+    static func initialFloatingButtonLayout(layoutDirection: UIUserInterfaceLayoutDirection) -> LogViewerFloatingButtonLayout {
+        .initial(startsMinimized: LogViewer.floatingButtonStartsMinimized, layoutDirection: layoutDirection)
     }
 
     private func observeSceneActivation() {

@@ -65,10 +65,19 @@ final class LogViewerFloatingButtonLayout_Tests: XCTestCase {
         )
     }
 
-    func test_initial_startsMinimized_leavesOnlyAStripVisibleAtTheLeftEdge() {
-        let layout = LogViewerFloatingButtonLayout.initial(startsMinimized: true, layoutDirection: .leftToRight)
+    func test_initial_startsMinimized_leavesOnlyAStripVisibleAtTheLeadingEdge() {
+        let leftToRight = LogViewerFloatingButtonLayout.initial(startsMinimized: true, layoutDirection: .leftToRight)
+        let rightToLeft = LogViewerFloatingButtonLayout.initial(startsMinimized: true, layoutDirection: .rightToLeft)
 
-        XCTAssertEqual(layout.center(in: bounds, safeAreaInsets: safeAreaInsets).x, -4, accuracy: 0.001)
+        XCTAssertEqual(leftToRight.center(in: bounds, safeAreaInsets: safeAreaInsets).x, -4, accuracy: 0.001)
+        XCTAssertEqual(rightToLeft.center(in: bounds, safeAreaInsets: safeAreaInsets).x, 394, accuracy: 0.001)
+    }
+
+    func test_initial_doesNotStartMinimized_matchesTheDefaultLayout() {
+        XCTAssertEqual(
+            LogViewerFloatingButtonLayout.initial(startsMinimized: false, layoutDirection: .leftToRight),
+            LogViewerFloatingButtonLayout()
+        )
     }
 
     // MARK: - Released

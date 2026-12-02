@@ -40,13 +40,7 @@ public enum LogViewer {
         }
     }
 
-    /// Whether the floating button starts minimised on the leading edge of the screen. Defaults to `true`.
-    ///
-    /// The button is first shown tucked away at the leading edge, so it doesn't cover the app, and tapping it brings it out.
-    /// Set it to `false` to start with the button fully visible on the right edge instead.
-    ///
-    /// It only decides where the button starts, not where it is after it has been dragged. It is read when the button
-    /// is first shown, so set it before ``showsFloatingButton``.
+    /// Whether the floating button starts minimised on the edge of the screen. Defaults to `true`.
     public static var floatingButtonStartsMinimized = true
 
     /// Whether the log viewer is currently presented.

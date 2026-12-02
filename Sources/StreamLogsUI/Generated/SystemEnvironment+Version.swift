@@ -6,5 +6,5 @@ import Foundation
 
 enum SystemEnvironment {
     // The StreamLogsUI version, updated by the release lanes.
-    static let version: String = "0.3.0"
+    static let version: String = "0.4.0-SNAPSHOT"
 }

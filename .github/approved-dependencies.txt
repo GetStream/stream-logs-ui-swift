@@ -148,4 +148,5 @@ pkg:githubactions/actions/checkout
 pkg:githubactions/actions/create-github-app-token
 pkg:githubactions/actions/dependency-review-action
 pkg:githubactions/actions/upload-artifact
+pkg:githubactions/ruby/setup-ruby
 pkg:githubactions/webfactory/ssh-agent

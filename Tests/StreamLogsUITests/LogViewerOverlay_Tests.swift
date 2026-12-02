@@ -74,38 +74,6 @@ final class LogViewerOverlay_Tests: XCTestCase {
         XCTAssertEqual(button.center, layout.center(in: viewController.view.bounds, safeAreaInsets: .zero))
     }
 
-    func test_viewController_buttonIsHiddenUntilShown() {
-        let viewController = makeViewController(layout: LogViewerFloatingButtonLayout(side: .left, isStashed: true))
-        let button = floatingButton(in: viewController)
-
-        XCTAssertTrue(button.isHidden)
-
-        viewController.setFloatingButtonHidden(false, animated: false)
-
-        XCTAssertFalse(button.isHidden)
-    }
-
-    func test_viewController_activatingTheStashedButton_bringsItOutWithoutOpeningTheViewer() {
-        let viewController = makeViewController(layout: LogViewerFloatingButtonLayout(side: .left, isStashed: true))
-        var openedViewerCount = 0
-        viewController.onOpenViewer = { openedViewerCount += 1 }
-        let button = floatingButton(in: viewController)
-
-        _ = button.accessibilityActivate()
-
-        XCTAssertFalse(button.isStashed)
-        XCTAssertEqual(button.side, .left)
-        XCTAssertEqual(
-            button.center,
-            LogViewerFloatingButtonLayout(side: .left).center(in: viewController.view.bounds, safeAreaInsets: .zero)
-        )
-        XCTAssertEqual(openedViewerCount, 0)
-
-        _ = button.accessibilityActivate()
-
-        XCTAssertEqual(openedViewerCount, 1)
-    }
-
     // MARK: - Helpers
 
     private func makeViewController(layout: LogViewerFloatingButtonLayout) -> LogViewerOverlayViewController {

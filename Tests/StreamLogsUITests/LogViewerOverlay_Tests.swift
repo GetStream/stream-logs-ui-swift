@@ -39,16 +39,16 @@ final class LogViewerOverlay_Tests: XCTestCase {
         )
     }
 
-    func test_initialFloatingButtonLayout_notStartingMinimized_isVisibleOnTheRightEdge() {
+    func test_initialFloatingButtonLayout_notStartingMinimized_isVisibleOnTheLeadingEdge() {
         LogViewer.floatingButtonStartsMinimized = false
 
         XCTAssertEqual(
             LogViewerOverlay.initialFloatingButtonLayout(layoutDirection: .leftToRight),
-            LogViewerFloatingButtonLayout()
+            LogViewerFloatingButtonLayout(side: .left, isStashed: false)
         )
         XCTAssertEqual(
             LogViewerOverlay.initialFloatingButtonLayout(layoutDirection: .rightToLeft),
-            LogViewerFloatingButtonLayout()
+            LogViewerFloatingButtonLayout(side: .right, isStashed: false)
         )
     }
 
@@ -64,16 +64,14 @@ final class LogViewerOverlay_Tests: XCTestCase {
         XCTAssertEqual(button.center, layout.center(in: viewController.view.bounds, safeAreaInsets: .zero))
     }
 
-    func test_viewController_defaultLayout_placesTheButtonVisibleOnTheRightEdge() {
-        let viewController = makeViewController(layout: LogViewerFloatingButtonLayout())
+    func test_viewController_visibleLayout_placesTheButtonFullyVisibleOnItsSide() {
+        let layout = LogViewerFloatingButtonLayout(side: .left, isStashed: false)
+        let viewController = makeViewController(layout: layout)
         let button = floatingButton(in: viewController)
 
-        XCTAssertEqual(button.side, .right)
+        XCTAssertEqual(button.side, .left)
         XCTAssertFalse(button.isStashed)
-        XCTAssertEqual(
-            button.center,
-            LogViewerFloatingButtonLayout().center(in: viewController.view.bounds, safeAreaInsets: .zero)
-        )
+        XCTAssertEqual(button.center, layout.center(in: viewController.view.bounds, safeAreaInsets: .zero))
     }
 
     func test_viewController_buttonIsHiddenUntilShown() {

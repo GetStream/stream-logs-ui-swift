@@ -54,10 +54,10 @@ final class LogViewerFloatingButtonLayout_Tests: XCTestCase {
         )
     }
 
-    func test_initial_doesNotStartMinimized_isVisibleOnTheRightEdge() {
+    func test_initial_doesNotStartMinimized_isVisibleOnTheLeadingEdge() {
         XCTAssertEqual(
             LogViewerFloatingButtonLayout.initial(startsMinimized: false, layoutDirection: .leftToRight),
-            LogViewerFloatingButtonLayout(side: .right, isStashed: false)
+            LogViewerFloatingButtonLayout(side: .left, isStashed: false)
         )
         XCTAssertEqual(
             LogViewerFloatingButtonLayout.initial(startsMinimized: false, layoutDirection: .rightToLeft),
@@ -73,11 +73,26 @@ final class LogViewerFloatingButtonLayout_Tests: XCTestCase {
         XCTAssertEqual(rightToLeft.center(in: bounds, safeAreaInsets: safeAreaInsets).x, 394, accuracy: 0.001)
     }
 
-    func test_initial_doesNotStartMinimized_matchesTheDefaultLayout() {
-        XCTAssertEqual(
-            LogViewerFloatingButtonLayout.initial(startsMinimized: false, layoutDirection: .leftToRight),
-            LogViewerFloatingButtonLayout()
-        )
+    func test_initial_doesNotStartMinimized_isFullyVisibleAtTheLeadingEdgeOfTheSafeArea() {
+        let leftToRight = LogViewerFloatingButtonLayout.initial(startsMinimized: false, layoutDirection: .leftToRight)
+        let rightToLeft = LogViewerFloatingButtonLayout.initial(startsMinimized: false, layoutDirection: .rightToLeft)
+
+        XCTAssertEqual(leftToRight.center(in: bounds, safeAreaInsets: safeAreaInsets).x, 40, accuracy: 0.001)
+        XCTAssertEqual(rightToLeft.center(in: bounds, safeAreaInsets: safeAreaInsets).x, 350, accuracy: 0.001)
+    }
+
+    func test_initial_keepsTheDefaultVerticalPosition() {
+        let defaultVerticalPosition = LogViewerFloatingButtonLayout().verticalPosition
+
+        for startsMinimized in [true, false] {
+            for layoutDirection in [UIUserInterfaceLayoutDirection.leftToRight, .rightToLeft] {
+                XCTAssertEqual(
+                    LogViewerFloatingButtonLayout.initial(startsMinimized: startsMinimized, layoutDirection: layoutDirection)
+                        .verticalPosition,
+                    defaultVerticalPosition
+                )
+            }
+        }
     }
 
     // MARK: - Released

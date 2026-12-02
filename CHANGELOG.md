@@ -9,7 +9,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - Add `LogViewer.floatingButtonStartsMinimized` to choose whether the floating button starts minimised [#19](https://github.com/GetStream/stream-logs-ui-swift/pull/19)
 
 ### 🔄 Changed
-- The floating button now starts minimised on the leading edge of the screen by default [#19](https://github.com/GetStream/stream-logs-ui-swift/pull/19)
+- The floating button now starts on the leading edge of the screen, minimised by default [#19](https://github.com/GetStream/stream-logs-ui-swift/pull/19)
 
 # [0.2.0](https://github.com/GetStream/stream-logs-ui-swift/releases/tag/0.2.0)
 _October 07, 2026_

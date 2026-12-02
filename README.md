@@ -86,7 +86,7 @@ LogViewer.present()
 
 // Or show a floating button that opens it. It starts tucked away at the leading edge:
 // tap it to bring it out, and drag it past a screen edge to tuck it away again.
-// To start with the button fully visible on the right edge instead, set this before showing it:
+// To start with the button fully visible instead, set this before showing it:
 // LogViewer.floatingButtonStartsMinimized = false
 LogViewer.showsFloatingButton = true
 

@@ -4,6 +4,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 # Upcoming
 
+### 🔄 Changed
+
+# [0.3.0](https://github.com/GetStream/stream-logs-ui-swift/releases/tag/0.3.0)
+_December 02, 2026_
+
 ### ✅ Added
 - Add a helper to log WebSocket messages from their payload `Data` [#11](https://github.com/GetStream/stream-logs-ui-swift/pull/11)
 - Add `LogViewer.floatingButtonStartsMinimized` to choose whether the floating button starts minimised [#19](https://github.com/GetStream/stream-logs-ui-swift/pull/19)

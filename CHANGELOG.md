@@ -5,6 +5,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 # Upcoming
 
 ### ✅ Added
+- Add a helper to log WebSocket messages from their payload `Data` [#11](https://github.com/GetStream/stream-logs-ui-swift/pull/11)
 - `LogViewer.floatingButtonStartsMinimized` to choose whether the floating button starts minimised on the leading edge, which it does by default
 
 ### 🔄 Changed

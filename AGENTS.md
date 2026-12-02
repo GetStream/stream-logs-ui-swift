@@ -103,7 +103,25 @@ Update `README.md` when the public API or features change (the PR checklist asks
 - **Build Demo App** — `fastlane build_demo`
 - **Automated Code Review** — `fastlane lint_pr` (Danger), `rubocop`, `run_swift_format strict:true`
 
-On CI the `before_all` hook selects `/Applications/Xcode_<xcode_version>.app`; bump `xcode_version` in `fastlane/Fastfile` and `IOS_SIMULATOR_DEVICE` together. Releases are driven by `release-start.yml` / `release-merge.yml` / `release-publish.yml` and the `release` lanes; don't edit the version file or release sections of the changelog by hand.
+On CI the `before_all` hook selects `/Applications/Xcode_<xcode_version>.app`; bump `xcode_version` in `fastlane/Fastfile` and `IOS_SIMULATOR_DEVICE` together.
+
+### Releases
+
+Don't edit `Sources/StreamLogsUI/Generated/SystemEnvironment+Version.swift` or a dated changelog section by hand. The lanes do that. `README.md`'s SPM `from:` pin is not part of the lanes; after a release is published, update it on `develop` in a follow-up.
+
+Start from a clean `develop`:
+
+```
+bundle exec fastlane release version:X.Y.Z
+```
+
+That lane refuses an existing tag, lints the package, moves `# Upcoming` into a dated `X.Y.Z` section, sets the version file to `X.Y.Z`, pushes `release/X.Y.Z`, and opens a PR to `main` titled `X.Y.Z Release`. `touch_changelog` leaves an empty `### 🔄 Changed` under `# Upcoming`. That header is expected. If an empty section instead lands inside the new version notes (it does when Upcoming already ended with an empty `### 🔄 Changed`), delete only that one, as the `0.2.0` release did, before merging.
+
+Merge by commenting exactly `/merge release` on the open release PR, or by dispatching the "Merge release" workflow with `--ref release/X.Y.Z`. The comment workflow is the file on the default branch (`develop`), so a fix to `release-merge.yml` on the release branch does not apply to the comment until it is on `develop`. The comment body must match exactly; any other comment still starts the workflow and then skips the job. On CI the lane checks that the commenter is in the GitHub team `ios-developers`, then fast-forwards `release/X.Y.Z` onto `main` (`--ff-only`, so the release branch must contain `main`) and dispatches "Publish new release" on `main`. Don't run `merge_release` locally: it errors unless there is exactly one `origin/release/*` branch, and old release branches stay around.
+
+Publish reads the version from the version file on `main`, creates the GitHub release and tag from the changelog section, merges `main` into `develop`, and commits `Update release version to snapshot` with the next minor (`0.3.0` becomes `0.4.0-SNAPSHOT`).
+
+`release-start.yml`, `release-merge.yml` and `release-publish.yml` run on the `scaleway-macos` runner group and authenticate with the iOS release bot app (`vars.IOS_RELEASE_BOT_CLIENT_ID`, `secrets.IOS_RELEASE_BOT_PRIVATE_KEY`). Create that token before checkout, pass it as both `GITHUB_TOKEN` and `GH_TOKEN`, and use it for `actions/checkout`, so `gh` and the pushes are authenticated. "Start new release" checks out `develop`. `ADMIN_API_TOKEN` is not available in this repo; an empty token makes `gh` return no team members and the lane reports that the author is not on the iOS team. GitHub-hosted runners cannot create that app token: the GetStream org IP allow list rejects them. The app also needs to read `ios-developers` membership, push `release/*`, `main` and `develop` (including past the ruleset on `develop`), open the release PR, and dispatch "Publish new release". `.github/actions/ruby-cache` uses `ruby-version: '3.3'` because `ubuntu-latest` no longer provides Ruby 3.3.4. Scaleway runners can sit queued for a long time; cancelling a queued merge and pushing `main` yourself races the job if a runner then picks it up.
 
 ### Branching, changelog & commits
 

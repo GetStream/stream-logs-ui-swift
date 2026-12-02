@@ -28,6 +28,7 @@ jobs:
       - name: "Fastlane - Publish Release"
         env:
           GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
         run: bundle exec fastlane publish_release --verbose
 
   merge-main-to-develop:

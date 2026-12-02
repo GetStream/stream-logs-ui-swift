@@ -28,6 +28,7 @@ if [ "${SKIP_SWIFT_BOOTSTRAP:-}" != true ]; then
   DOWNLOAD_URL="https://github.com/realm/SwiftLint/releases/download/${SWIFT_LINT_VERSION}/SwiftLint.pkg"
   DOWNLOAD_PATH="/tmp/SwiftLint-${SWIFT_LINT_VERSION}.pkg"
   wget "$DOWNLOAD_URL" -O "$DOWNLOAD_PATH"
+  shasum -a 256 -c - <<< "$SWIFT_LINT_SHA256  $DOWNLOAD_PATH"
   sudo installer -pkg "$DOWNLOAD_PATH" -target /
   swiftlint version
 
@@ -37,6 +38,7 @@ if [ "${SKIP_SWIFT_BOOTSTRAP:-}" != true ]; then
   BIN_PATH="/usr/local/bin/swiftformat"
   brew uninstall swiftformat || true
   wget "$DOWNLOAD_URL" -O "$DOWNLOAD_PATH"
+  shasum -a 256 -c - <<< "$SWIFT_FORMAT_SHA256  $DOWNLOAD_PATH"
   unzip -o "$DOWNLOAD_PATH" -d /tmp/swiftformat-${SWIFT_FORMAT_VERSION}
   sudo mv /tmp/swiftformat-${SWIFT_FORMAT_VERSION}/swiftformat "$BIN_PATH"
   sudo chmod +x "$BIN_PATH"

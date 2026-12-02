@@ -34,12 +34,12 @@ jobs:
     name: Test
     runs-on: { group: scaleway-macos }
     steps:
-    - uses: actions/checkout@v4.1.1
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
     - uses: ./.github/actions/ruby-cache
     - name: Run Tests
       run: bundle exec fastlane test device:"${{ env.IOS_SIMULATOR_DEVICE }}" ${{ env.VERBOSE }}
       timeout-minutes: 20
-    - uses: actions/upload-artifact@v4
+    - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
       if: failure()
       with:
         name: Test Results
@@ -49,7 +49,7 @@ jobs:
     name: Build Demo App
     runs-on: { group: scaleway-macos }
     steps:
-    - uses: actions/checkout@v4.1.1
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
     - uses: ./.github/actions/ruby-cache
     - name: Build Demo App
       run: bundle exec fastlane build_demo ${{ env.VERBOSE }}
@@ -59,7 +59,7 @@ jobs:
     name: Automated Code Review
     runs-on: { group: scaleway-macos }
     steps:
-    - uses: actions/checkout@v4.1.1
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
         fetch-depth: 0
     - uses: ./.github/actions/bootstrap

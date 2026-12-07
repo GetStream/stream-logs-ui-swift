@@ -2,7 +2,7 @@ default_platform :ios
 opt_out_usage
 skip_docs
 
-xcode_version = ENV['XCODE_VERSION'] || '26.2'
+xcode_version = ENV['XCODE_VERSION'] || '26.6'
 demo_project = 'DemoApp/StreamLogsUIDemo.xcodeproj'
 github_repo = ENV['GITHUB_REPOSITORY'] || 'GetStream/stream-logs-ui-swift'
 changelog_path = File.absolute_path('../CHANGELOG.md')

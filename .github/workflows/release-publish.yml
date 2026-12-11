@@ -30,6 +30,13 @@ jobs:
           GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
         run: bundle exec fastlane publish_release --verbose
 
+      # Pilot of CHA-7859: a CycloneDX SBOM on the GitHub release. It must not hold up a release yet.
+      - name: Attach the SBOM
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
+        run: bundle exec fastlane attach_sbom version:"$RELEASE_VERSION"
+
   merge-main-to-develop:
     name: Merge main to develop
     runs-on: { group: scaleway-macos }

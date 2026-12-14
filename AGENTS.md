@@ -4,6 +4,17 @@ Guidance for AI coding agents (Copilot, Cursor, Aider, Claude, etc.) working in 
 
 This repo hosts **StreamLogsUI**, Stream's in-app log viewer for iOS: apps record `LogEntry` values into a `LogRecorder`, and the viewer lists, searches, filters, exports and imports them on the device. It is consumed directly by apps and by the `StreamChatLogsUI`, `StreamVideoLogsUI` and `StreamFeedsLogsUI` products of the Stream SDKs, so treat the public API as stable: avoid source-breaking changes without deprecations.
 
+### Public repository
+
+This repository is public. Every commit, and every pull request, even a closed one, can be read by anyone, and removing content once it was pushed needs GitHub Support. Never add details of Stream's private backend or internal tooling, in code, docs, scripts, agent instructions or skills:
+- database names, schemas, tables and columns;
+- service names, ports, topology and internal hostnames;
+- names, paths and layout of private repositories, and their binaries and flags;
+- internal environment variables, feature flags, test profiles and credentials;
+- logs, configs or command output from those systems.
+
+The public API, as the SDK uses it, is fine. Tooling and agent skills that need backend internals, such as running the backend locally, belong in a private repository. If a change needs such details, stop and ask instead of committing them.
+
 ### Tech & toolchain
 
 - Swift 6.0 with strict concurrency (`swift-tools-version:6.0`), distributed only with Swift Package Manager

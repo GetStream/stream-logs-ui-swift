@@ -79,7 +79,8 @@ lane :publish_release do
     skip_git_status_check: false,
     version: release_version,
     github_repo: github_repo,
-    changelog_path: changelog_path
+    changelog_path: changelog_path,
+    sbom: true
   )
 end
 

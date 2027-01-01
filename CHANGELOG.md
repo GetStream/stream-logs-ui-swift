@@ -5,6 +5,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 # Upcoming
 
 ### 🔄 Changed
+- Relicense `StreamLogsUI` under the Apache License 2.0 [#28](https://github.com/GetStream/stream-logs-ui-swift/pull/28)
 
 # [0.3.0](https://github.com/GetStream/stream-logs-ui-swift/releases/tag/0.3.0)
 _December 02, 2026_

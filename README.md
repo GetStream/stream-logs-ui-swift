@@ -301,4 +301,4 @@ The trade-off is that these logs are written, not captured. An entry that was ne
 
 ## 📄 License
 
-See [LICENSE](LICENSE).
+`StreamLogsUI` is released under the Apache License 2.0. See [LICENSE](LICENSE).

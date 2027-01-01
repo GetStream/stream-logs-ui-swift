@@ -1,5 +1,5 @@
 //
-// Copyright © 2026 Stream.io Inc. All rights reserved.
+// Copyright © 2027 Stream.io Inc. Licensed under the Apache License 2.0.
 //
 
 import SwiftUI

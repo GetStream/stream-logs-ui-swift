@@ -88,7 +88,7 @@ swiftformat --config .swiftformat --lint .   # check only
 swiftformat --config .swiftformat .          # fix
 ```
 
-Respect `.swiftlint.yml` (an `only_rules` list) and `.swiftformat`. Every Swift file starts with the `Copyright © <year> Stream.io Inc. All rights reserved.` header that SwiftFormat's `fileHeader` rule writes. Don't broadly disable rules; scope any exception and justify it in the PR.
+Respect `.swiftlint.yml` (an `only_rules` list) and `.swiftformat`. Every Swift file starts with the `Copyright © <year> Stream.io Inc. Licensed under the Apache License 2.0.` header that SwiftFormat's `fileHeader` rule writes. Don't broadly disable rules; scope any exception and justify it in the PR.
 
 ### Code style
 
